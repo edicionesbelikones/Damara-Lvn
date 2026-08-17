@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Damara Lvn · Forastera poética</title>
+<meta name="description" content="Poesía de Damara Lvn. Amante del musgo y el micelio. Escribe sobre los misterios de la impermanencia de lo cotidiano.">
+<style>
+  :root {
+    --bg: #0d0618;
+    --paper: #f0e6ff;
+    --ink: #1a0a2e;
+    --accent: #c77dff;
+    --accent2: #9b4de0;
+    --moss-primary: #3a6b32;
+    --moss-light: #5a9a4a;
+    --moss-dark: #1c3a18;
+    --glass: rgba(160, 110, 255, 0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--paper);
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(180,100,255,.28), transparent 50%),
+      radial-gradient(circle at 15% 25%, rgba(100,40,160,.22), transparent 35%),
+      radial-gradient(circle at 85% 65%, rgba(60,20,100,.3), transparent 40%),
+      linear-gradient(180deg, #12081f 0%, #070310 100%);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* --- NUBES --- */
+  .clouds-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 50vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .cloud {
+    position: absolute;
+    background: rgba(200, 140, 255, 0.07);
+    border-radius: 100px;
+    filter: blur(28px);
+    animation: moveClouds var(--time) linear infinite;
+  }
+  .cloud1 { width: 380px; height: 110px; top: 4%; left: -380px; --time: 55s; }
+  .cloud2 { width: 520px; height: 150px; top: 14%; left: -520px; --time: 75s; animation-delay: -25s; }
+  .cloud3 { width: 280px; height: 90px; top: 26%; left: -280px; --time: 45s; animation-delay: -12s; }
+  .cloud4 { width: 420px; height: 120px; top: 8%; left: -420px; --time: 65s; animation-delay: -40s; }
+  @keyframes moveClouds {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100vw + 600px)); }
+  }
+
+  /* --- MUSGO EN ESQUINAS --- */
+  .moss-box { position: relative; }
+  .moss-box::before {
+    content: '';
+    position: absolute;
+    top: -10px; left: -10px;
+    width: 70px; height: 70px;
+    background:
+      radial-gradient(circle at 30% 30%, var(--moss-light) 0%, transparent 55%),
+      radial-gradient(circle at 70% 55%, var(--moss-primary) 0%, transparent 60%),
+      radial-gradient(circle at 25% 75%, var(--moss-dark) 0%, transparent 65%);
+    border-radius: 45% 55% 65% 35% / 55% 35% 65% 45%;
+    filter: drop-shadow(2px 3px 5px rgba(0,0,0,0.55));
+    pointer-events: none;
+    z-index: 5;
+  }
+  .moss-box::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; right: -12px;
+    width: 85px; height: 85px;
+    background:
+      radial-gradient(circle at 60% 60%, #4a8a42 0%, transparent 55%),
+      radial-gradient(circle at 25% 40%, var(--moss-primary) 0%, transparent 60%),
+      radial-gradient(circle at 80% 25%, var(--moss-dark) 0%, transparent 65%);
+    border-radius: 55% 45% 35% 65% / 45% 55% 45% 55%;
+    filter: drop-shadow(-2px -3px 6px rgba(0,0,0,0.55));
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* --- FILTRO AGUA --- */
+  .water-distort { filter: url('#water-ripple'); }
+
+  /* --- BURBUJAS --- */
+  .bubbles {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+  }
+  .bubble {
+    position: absolute;
+    bottom: -130px;
+    width: var(--size); height: var(--size);
+    left: var(--left);
+    border: 1px solid rgba(200, 140, 255, 0.35);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,
+      rgba(255,255,255,.35),
+      rgba(200,140,255,.12) 45%,
+      rgba(150,80,220,.04));
+    box-shadow: inset 0 0 18px rgba(200,140,255,.18);
+    animation: float var(--time) linear infinite;
+    animation-delay: var(--delay);
+  }
+  @keyframes float {
+    from { transform: translateY(0) translateX(0); opacity: 0; }
+    8% { opacity: .75; }
+    50% { transform: translateY(-50vh) translateX(25px); }
+    100% { transform: translateY(-120vh) translateX(-40px); opacity: 0; }
+  }
+
+  /* --- ESTRUCTURA --- */
+  header, main, footer { position: relative; z-index: 1; }
+  header {
+    min-height: 92vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 50px 20px 40px;
+  }
+  .hero {
+    max-width: 820px;
+    padding: 48px 40px;
+    border-radius: 36px;
+    background: var(--glass);
+    border: 1px solid rgba(200, 140, 255, 0.22);
+    backdrop-filter: blur(14px);
+  }
+  .eyebrow {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font: 11px Arial, sans-serif;
+    color: var(--accent);
+    opacity: .9;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(52px, 10vw, 110px);
+    line-height: .88;
+    font-weight: normal;
+    font-style: italic;
+    text-shadow: 0 0 28px rgba(180,100,255,0.45);
+    margin-bottom: 8px;
+  }
+  .hero p {
+    max-width: 580px;
+    margin: 26px auto 32px;
+    font-size: 19px;
+    line-height: 1.75;
+    opacity: .92;
+  }
+  .button {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 1px solid rgba(200,140,255,.45);
+    border-radius: 999px;
+    color: white;
+    text-decoration: none;
+    background: rgba(155,77,224,.18);
+    backdrop-filter: blur(8px);
+    transition: .28s;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    font-size: 15px;
+  }
+  .button:hover {
+    transform: translateY(-3px);
+    background: rgba(200,140,255,.28);
+    border-color: var(--accent);
+  }
+
+  section {
+    width: min(980px, 92%);
+    margin: 0 auto;
+    padding: 80px 0;
+  }
+  .section-title {
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 32px;
+  }
+  .section-title span { color: var(--accent); }
+
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .portrait {
+    min-height: 360px;
+    border-radius: 28px;
+    background:
+      linear-gradient(145deg, rgba(200,140,255,.2), rgba(80,30,140,.15)),
+      rgba(255,255,255,.04);
+    border: 1px solid rgba(200,140,255,.2);
+    display: grid;
+    place-items: center;
+    font-size: 90px;
+    box-shadow: 0 22px 50px rgba(0,0,0,.45);
+  }
+  .text {
+    font-size: 18px;
+    line-height: 1.85;
+    opacity: .9;
+  }
+  .text + .text { margin-top: 18px; }
+
+  .works {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .card {
+    min-height: 260px;
+    padding: 30px;
+    border-radius: 26px;
+    background: var(--glass);
+    border: 1px solid rgba(200,140,255,.2);
+    backdrop-filter: blur(12px);
+    transition: .3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+  }
+  .card small {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    color: var(--accent);
+    opacity: .85;
+  }
+  .card h3 {
+    font-size: 26px;
+    font-weight: normal;
+    margin: 14px 0 12px;
+  }
+  .card p {
+    font-size: 15.5px;
+    line-height: 1.7;
+    opacity: .8;
+  }
+
+  /* --- POEMAS COMPLETOS --- */
+  .poem-section {
+    padding-top: 40px;
+  }
+  .poem {
+    margin-bottom: 70px;
+    padding: 40px 36px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid rgba(200,140,255,.18);
+    backdrop-filter: blur(12px);
+  }
+  .poem h3 a {
+    font-size: 32px;
+    font-weight: normal;
+    font-style: italic;
+    color: var(--accent);
+    text-decoration: none;
+    transition: .2s;
+  }
+  .poem h3 a:hover {
+    color: #e0b0ff;
+    text-decoration: underline;
+  }
+  .poem .source {
+    font-size: 13px;
+    opacity: .6;
+    margin-bottom: 28px;
+  }
+  .poem .source a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .poem .source a:hover {
+    text-decoration: underline;
+  }
+  .poem pre {
+    font-family: Georgia, serif;
+    font-size: 17.5px;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    color: var(--paper);
+    opacity: .95;
+  }
+
+  .quote {
+    text-align: center;
+    padding: 90px 20px 70px;
+  }
+  blockquote {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: clamp(24px, 4.2vw, 40px);
+    line-height: 1.35;
+    font-style: italic;
+    font-weight: normal;
+  }
+
+  .contact {
+    text-align: center;
+    padding-bottom: 100px;
+  }
+  footer {
+    text-align: center;
+    padding: 28px;
+    font: 12px Arial, sans-serif;
+    opacity: .45;
+  }
+
+  @media (max-width: 780px) {
+    .about, .works { grid-template-columns: 1fr; }
+    .portrait { min-height: 240px; font-size: 70px; }
+    section { padding: 55px 0; }
+    .hero { padding: 36px 24px; }
+    .poem { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<svg style="display: none;">
+  <defs>
+    <filter id="water-ripple">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.032" numOctaves="2" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
+<div class="clouds-container" aria-hidden="true">
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+  <div class="cloud cloud4"></div>
+</div>
+
+<div class="bubbles" aria-hidden="true">
+  <i class="bubble" style="--size:65px;--left:6%;--time:19s;--delay:0s"></i>
+  <i class="bubble" style="--size:32px;--left:16%;--time:14s;--delay:2.5s"></i>
+  <i class="bubble" style="--size:105px;--left:28%;--time:23s;--delay:5s"></i>
+  <i class="bubble" style="--size:42px;--left:44%;--time:17s;--delay:1s"></i>
+  <i class="bubble" style="--size:85px;--left:58%;--time:21s;--delay:7s"></i>
+  <i class="bubble" style="--size:50px;--left:73%;--time:16s;--delay:3.5s"></i>
+  <i class="bubble" style="--size:120px;--left:86%;--time:26s;--delay:9s"></i>
+</div>
+
+<header>
+  <div class="hero moss-box water-distort">
+    <div class="eyebrow">forastera poética · acámbaro 2000</div>
+    <h1>Damara<br>Lvn</h1>
+    <p>
+      Amante del musgo y el micelio.<br>
+      Se enternece con la niebla y el goteo a medialuna<br>
+      donde prefiere ser hada-murciélago que persona.
+    </p>
+    <a class="button" href="#obra">Leer poemas ↓</a>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="portrait moss-box">✧</div>
+    <div>
+      <h2 class="section-title">Sobre <span>mí</span></h2>
+      <p class="text">
+        Escribo sobre los misterios de la impermanencia de lo cotidiano.
+        Mis poemas han aparecido en <em>Awita de Chale</em>, <em>Página Salmón</em>,
+        <em>Periódico Poético</em> y <em>Thimble Literary Magazine</em>.
+      </p>
+      <p class="text">
+        Prefiero la niebla al mediodía, el musgo bajo los árboles
+        y las historias que se disuelven como sal en el agua.
+      </p>
+    </div>
+  </section>
+
+  <section id="obra">
+    <h2 class="section-title">La <span>obra</span></h2>
+    <div class="works">
+      <!-- Tarjeta que lleva a la página original de Pink Pearl -->
+      <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener" class="card moss-box">
+        <small>01 · POESÍA</small>
+        <h3>Pink Pearl</h3>
+        <p>
+          No hay cristales ni materia interna que escape al oleaje
+          ennegrecido de vida derritiéndose…
+        </p>
+      </a>
+
+      <!-- Tarjeta que lleva a la página original de Espiral sirena -->
+      <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener" class="card water-distort moss-box">
+        <small>02 · POESÍA</small>
+        <h3>Espiral sirena</h3>
+        <p>
+          Hay una sirena muerta en mi estómago.
+          Me la tragué sabiendo que sus escamas se anudarían a mis tripas…
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- POEMAS COMPLETOS (también enlazados) -->
+  <section class="poem-section">
+    <article class="poem moss-box">
+      <h3>
+        <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener">
+          Pink Pearl
+        </a>
+      </h3>
+      <div class="source">
+        Publicado en 
+        <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener">
+          Thimble Literary Magazine · 2025
+        </a>
+      </div>
+      <pre>No hay cristales
+ni materia interna
+que escape al
+oleaje ennegrecido
+de vida derritiéndose
+
+por naturaleza del ardor
+más puro
+no existe soplo más vivo que cuando grito
+no soy polvo
+soy nube
+y tormento
+
+sólo al disparo soñoliento
+respiro la fugaz amnesia
+
+& me entrego a mí
+a mis ganas de desnudarme frente a ti
+ojos y boca extracorpóreos
+erupciono pétalos de otoñal retoño
+se avecina un incendio
+se levanta
+sobre volcán marino
+
+dónde sus pupilas de gato
+resguardan
+
+la paranoia que olvidé
+acá debajo el
+polvillo acuariano que también ahoga
+las ostras que se incrustan en mis senos
+me reclaman me succionan
+redondean mis parpados
+se abren y cierran al compás
+de la sal
+una fuerza externa me adormece
+soy el snack de Moby Dick
+hago combustión
+me expulsa en un soplo
+salgo disparada nube de niebla
+voy a sumergirme de nuevo entre corales
+y espero no atorarme
+en las branquias luciferas del agua.</pre>
+    </article>
+
+    <article class="poem water-distort moss-box">
+      <h3>
+        <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener">
+          Espiral sirena
+        </a>
+      </h3>
+      <div class="source">
+        Publicado en 
+        <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener">
+          Thimble Literary Magazine · 2025
+        </a>
+      </div>
+      <pre>Hay una sirena muerta en mi estómago
+me la tragué sabiendo que sus escamas
+
+se anudarían a mis tripas
+ahora nado sin detenerme
+
+busco el inodoro del mar
+esa pupila
+
+que abordé
+
+para llegar a la ciudad perdida
+Hogar
+
+de vagabundos fluorescentes
+di que no has venido a mentir(te)
+o tu lengua lividecerá
+me burbujea la psique cuando
+reconozco el miedo
+en mis propios ojos
+cedí un paso más
+salté
+
+me encontré en la boca de un torbellino
+
+sin principio
+
+ni final
+
+entonces quise jugar con mi destino
+
+giré
+érig,
+giré &
+érig
+
+palpando el mismo sitio
+tenía sed de presencia
+ansias de trepar arcoíris
+deslizar las nubes con mi Pegaso amarillo
+
+¡nunca más van a retenerme!
+
+soy desorden
+
+y equilibro mareas
+las inquieto les absorbo
+
+me diluyo
+sereno crepuscular
+
+* * *
+* confeti al rocío *
+sangre a la tierra
+a mi germen
+polen del polvo
+
+dejo aquí mis cenizas como pago de mi existencia
+Tengo que decirte antes
+amo el alud que se esconde
+tras tus pestañas
+
+cuando imagino que vuelvo
+
+pero ¿Tienes deudas terrenales?
+
+entonces no puedes partir.</pre>
+    </article>
+  </section>
+
+  <section class="quote">
+    <blockquote class="water-distort">
+      “Prefiero ser hada-murciélago que persona.”
+    </blockquote>
+  </section>
+
+  <section class="contact">
+    <h2 class="section-title">¿Nos <span>leemos?</span></h2>
+    <p class="text" style="max-width:520px;margin:0 auto 28px;">
+      Más poemas en Thimble, Awita de Chale, Página Salmón y Periódico Poético.
+    </p>
+    <a class="button" href="https://www.thimblelitmag.com/author/dlvn/" target="_blank" rel="noopener">
+      Ver en Thimble →
+    </a>
+  </section>
+</main>
+
+<footer>
+  © 2026 · Damara Lvn · Forastera poética
+</footer>
+
+</body>
+</html>
