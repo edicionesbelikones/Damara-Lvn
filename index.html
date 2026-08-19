@@ -16,9 +16,13 @@
     --moss-light: #5a9a4a;
     --moss-dark: #1c3a18;
     --glass: rgba(160, 110, 255, 0.10);
+    --transition-fast: 0.3s ease;
+    --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+  
   body {
     min-height: 100vh;
     font-family: Georgia, "Times New Roman", serif;
@@ -30,7 +34,11 @@
       linear-gradient(180deg, #12081f 0%, #070310 100%);
     overflow-x: hidden;
     line-height: 1.6;
+    padding-bottom: 50px; /* Espacio para el footer */
   }
+
+  /* --- DEFINICIÓN DE FILTROS SVG (Niebla y Distorsión) --- */
+  .water-distort { filter: url('#water-ripple'); }
 
   /* --- NUBES --- */
   .clouds-container {
@@ -56,40 +64,6 @@
     from { transform: translateX(0); }
     to { transform: translateX(calc(100vw + 600px)); }
   }
-
-  /* --- MUSGO EN ESQUINAS --- */
-  .moss-box { position: relative; }
-  .moss-box::before {
-    content: '';
-    position: absolute;
-    top: -10px; left: -10px;
-    width: 70px; height: 70px;
-    background:
-      radial-gradient(circle at 30% 30%, var(--moss-light) 0%, transparent 55%),
-      radial-gradient(circle at 70% 55%, var(--moss-primary) 0%, transparent 60%),
-      radial-gradient(circle at 25% 75%, var(--moss-dark) 0%, transparent 65%);
-    border-radius: 45% 55% 65% 35% / 55% 35% 65% 45%;
-    filter: drop-shadow(2px 3px 5px rgba(0,0,0,0.55));
-    pointer-events: none;
-    z-index: 5;
-  }
-  .moss-box::after {
-    content: '';
-    position: absolute;
-    bottom: -12px; right: -12px;
-    width: 85px; height: 85px;
-    background:
-      radial-gradient(circle at 60% 60%, #4a8a42 0%, transparent 55%),
-      radial-gradient(circle at 25% 40%, var(--moss-primary) 0%, transparent 60%),
-      radial-gradient(circle at 80% 25%, var(--moss-dark) 0%, transparent 65%);
-    border-radius: 55% 45% 35% 65% / 45% 55% 45% 55%;
-    filter: drop-shadow(-2px -3px 6px rgba(0,0,0,0.55));
-    pointer-events: none;
-    z-index: 5;
-  }
-
-  /* --- FILTRO AGUA --- */
-  .water-distort { filter: url('#water-ripple'); }
 
   /* --- BURBUJAS --- */
   .bubbles {
@@ -120,56 +94,65 @@
 
   /* --- ESTRUCTURA --- */
   header, main, footer { position: relative; z-index: 1; }
+  
   header {
     min-height: 92vh;
     display: grid;
     place-items: center;
     text-align: center;
-    padding: 50px 20px 40px;
+    padding: 10vw 5vw 8vw;
   }
+  
   .hero {
     max-width: 820px;
-    padding: 48px 40px;
+    width: 100%;
+    padding: 6vw 5vw;
     border-radius: 36px;
     background: var(--glass);
     border: 1px solid rgba(200, 140, 255, 0.22);
     backdrop-filter: blur(14px);
+    margin: 0 auto;
   }
+  
   .eyebrow {
     letter-spacing: 4px;
     text-transform: uppercase;
     font: 11px Arial, sans-serif;
     color: var(--accent);
     opacity: .9;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
   }
+  
   h1 {
-    font-size: clamp(52px, 10vw, 110px);
-    line-height: .88;
+    font-size: clamp(38px, 9vw, 110px);
+    line-height: .9;
     font-weight: normal;
     font-style: italic;
     text-shadow: 0 0 28px rgba(180,100,255,0.45);
-    margin-bottom: 8px;
+    margin-bottom: 15px;
   }
+  
   .hero p {
     max-width: 580px;
-    margin: 26px auto 32px;
-    font-size: 19px;
+    margin: 26px auto 40px;
+    font-size: clamp(16px, 2.5vw, 19px);
     line-height: 1.75;
     opacity: .92;
   }
+  
   .button {
     display: inline-block;
-    padding: 14px 28px;
+    padding: 14px 35px;
     border: 1px solid rgba(200,140,255,.45);
     border-radius: 999px;
     color: white;
     text-decoration: none;
     background: rgba(155,77,224,.18);
     backdrop-filter: blur(8px);
-    transition: .28s;
+    transition: var(--transition-fast);
     box-shadow: 0 4px 18px rgba(0,0,0,0.35);
     font-size: 15px;
+    cursor: pointer;
   }
   .button:hover {
     transform: translateY(-3px);
@@ -178,96 +161,138 @@
   }
 
   section {
-    width: min(980px, 92%);
+    width: min(1080px, 92%);
     margin: 0 auto;
-    padding: 80px 0;
+    padding: 8vw 0;
   }
+  
   .section-title {
-    font-size: 38px;
+    font-size: clamp(28px, 5vw, 38px);
     font-weight: normal;
-    margin-bottom: 32px;
+    margin-bottom: 40px;
   }
   .section-title span { color: var(--accent); }
 
+  /* --- SECCIÓN SOBRE MÍ CON FOTO INTEGRADA (Adaptativa) --- */
   .about {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 48px;
     align-items: center;
   }
   
-  /* --- ESTILOS DE IMÁGENES REINTEGRADAS --- */
+  /* Retrato principal */
   .portrait {
-    min-height: 380px;
+    flex: 1 1 300px; /* Crece y se encoge, mínimo 300px */
+    min-height: 400px;
     border-radius: 28px;
     overflow: hidden;
     border: 1px solid rgba(200,140,255,.3);
-    box-shadow: 0 22px 50px rgba(0,0,0,.55);
+    box-shadow: 0 25px 60px rgba(0,0,0,.6);
     position: relative;
+    cursor: pointer;
+    transition: var(--transition-fast);
   }
+  
   .portrait img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     filter: contrast(1.05) brightness(0.95);
-    transition: transform 0.6s ease;
+    transition: transform var(--transition-slow);
   }
+  
   .portrait:hover img {
     transform: scale(1.04);
   }
+  
+  /* Musgo en esquinas (usado en .portrait y .gallery-card) */
+  .moss-box { position: relative; }
+  .moss-box::before, .moss-box::after {
+    content: '';
+    position: absolute;
+    width: 80px; height: 80px;
+    filter: drop-shadow(0px 3px 6px rgba(0,0,0,0.6));
+    pointer-events: none;
+    z-index: 5;
+    transition: var(--transition-fast);
+  }
+  .moss-box::before {
+    top: -15px; left: -15px;
+    background:
+      radial-gradient(circle at 30% 30%, var(--moss-light) 0%, transparent 55%),
+      radial-gradient(circle at 70% 55%, var(--moss-primary) 0%, transparent 60%);
+    border-radius: 45% 55% 65% 35% / 55% 35% 65% 45%;
+  }
+  .moss-box::after {
+    bottom: -18px; right: -18px;
+    background:
+      radial-gradient(circle at 60% 60%, var(--moss-primary) 0%, transparent 55%),
+      radial-gradient(circle at 25% 40%, var(--moss-dark) 0%, transparent 60%);
+    border-radius: 55% 45% 35% 65% / 45% 55% 45% 55%;
+  }
 
+  /* Ocultar musgo al hover para limpiar la foto */
+  .moss-box:hover::before, .moss-box:hover::after { opacity: 0; }
+
+  .text-container {
+    flex: 2 1 400px; /* Más espacio para el texto */
+  }
   .text {
-    font-size: 18px;
+    font-size: clamp(16px, 2vw, 18px);
     line-height: 1.85;
     opacity: .9;
   }
-  .text + .text { margin-top: 18px; }
+  .text + .text { margin-top: 20px; }
 
-  /* --- GALERÍA MÍSTICA (vv.jpg, vvv.jpg, vvvv.jpg) --- */
+  /* --- NUEVA SECCIÓN DE GALERÍA (Adaptativa) --- */
   .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
   }
   .gallery-card {
+    flex: 1 1 300px; /* 3 columnas en desktop, 1 en móvil */
     border-radius: 24px;
     overflow: hidden;
-    background: var(--glass);
     border: 1px solid rgba(200,140,255,.2);
-    backdrop-filter: blur(10px);
-    transition: transform 0.4s ease, border-color 0.4s ease;
+    transition: var(--transition-fast);
     box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-    height: 320px;
+    height: 350px;
+    cursor: pointer;
   }
   .gallery-card:hover {
     transform: translateY(-8px);
     border-color: var(--accent);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
   }
   .gallery-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    opacity: 0.88;
-    transition: opacity 0.4s ease, transform 0.5s ease;
+    opacity: 0.9;
+    transition: opacity var(--transition-fast), transform var(--transition-slow);
   }
   .gallery-card:hover img {
     opacity: 1;
     transform: scale(1.05);
   }
 
-  /* --- BANNER POÉTICO (vvvvv.jpg) --- */
+  /* --- BANNER POÉTICO (vvvvv.jpg) Adaptativo --- */
   .poetic-banner {
     width: 100%;
-    height: 420px;
+    height: clamp(250px, 40vw, 450px);
     border-radius: 32px;
     overflow: hidden;
     margin: 60px 0 20px;
     border: 1px solid rgba(200,140,255,.25);
     box-shadow: 0 20px 40px rgba(0,0,0,0.6);
     position: relative;
+    cursor: pointer;
+    transition: var(--transition-fast);
   }
   .poetic-banner img {
     width: 100%;
@@ -275,144 +300,244 @@
     object-fit: cover;
     display: block;
     filter: brightness(0.85) contrast(1.1);
+    transition: transform var(--transition-slow);
   }
+  .poetic-banner:hover img { transform: scale(1.02); }
+  
   .poetic-banner::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(13,6,24,0.2) 0%, rgba(13,6,24,0.75) 100%);
+    background: linear-gradient(180deg, rgba(13,6,24,0.1) 0%, rgba(13,6,24,0.8) 100%);
     pointer-events: none;
   }
 
+  /* --- OBRAS (Tarjetas adaptativas) --- */
   .works {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
   }
   .card {
+    flex: 1 1 400px;
     min-height: 260px;
-    padding: 30px;
+    padding: 35px;
     border-radius: 26px;
     background: var(--glass);
-    border: 1px solid rgba(200,140,255,.2);
+    border: 1px solid rgba(200, 140, 255, 0.2);
     backdrop-filter: blur(12px);
-    transition: .3s;
+    transition: var(--transition-fast);
     text-decoration: none;
     color: inherit;
-    display: block;
+    display: flex;
+    flex-direction: column;
   }
   .card:hover {
     transform: translateY(-7px);
     border-color: var(--accent);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
   }
   .card small {
     font: 11px Arial, sans-serif;
     letter-spacing: 2px;
     color: var(--accent);
     opacity: .85;
+    margin-bottom: 15px;
   }
   .card h3 {
-    font-size: 26px;
+    font-size: clamp(20px, 3vw, 26px);
     font-weight: normal;
-    margin: 14px 0 12px;
+    margin-bottom: 15px;
   }
   .card p {
     font-size: 15.5px;
     line-height: 1.7;
     opacity: .8;
+    margin-top: auto;
   }
 
-  /* --- POEMAS COMPLETOS --- */
+  /* --- POEMAS COMPLETOS (Adaptativos) --- */
   .poem-section {
     padding-top: 40px;
   }
   .poem {
     margin-bottom: 70px;
-    padding: 40px 36px;
+    padding: clamp(25px, 5vw, 45px);
     border-radius: 28px;
     background: var(--glass);
     border: 1px solid rgba(200,140,255,.18);
     backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
   }
+  
   .poem h3 a {
-    font-size: 32px;
+    font-size: clamp(24px, 4vw, 32px);
     font-weight: normal;
     font-style: italic;
     color: var(--accent);
     text-decoration: none;
-    transition: .2s;
+    transition: var(--transition-fast);
   }
   .poem h3 a:hover {
     color: #e0b0ff;
     text-decoration: underline;
   }
   .poem .source {
-    font-size: 13px;
+    font-size:  source;13px;
     opacity: .6;
-    margin-bottom: 28px;
+    margin-bottom: 30px;
+    margin-top: 5px;
   }
   .poem .source a {
     color: var(--accent);
     text-decoration: none;
   }
-  .poem .source a:hover {
-    text-decoration: underline;
-  }
   .poem pre {
     font-family: Georgia, serif;
-    font-size: 17.5px;
-    line-height: 1.85;
+    font-size: clamp(15px, 2.2vw, 17.5px);
+    line-height: 1.9;
     white-space: pre-wrap;
     color: var(--paper);
     opacity: .95;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Fondo decorativo difuminado en poemas */
+  .poem-bg {
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 60%; height: 60%;
+    background: radial-gradient(circle, rgba(160,110,255,0.1) 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 1;
   }
 
   .quote {
     text-align: center;
-    padding: 90px 20px 70px;
+    padding: 10vw 20px 8vw;
   }
   blockquote {
     max-width: 780px;
     margin: 0 auto;
-    font-size: clamp(24px, 4.2vw, 40px);
+    font-size: clamp(22px, 4vw, 40px);
     line-height: 1.35;
     font-style: italic;
     font-weight: normal;
+    position: relative;
   }
 
   .contact {
     text-align: center;
-    padding-bottom: 100px;
+    padding-bottom: clamp(60px, 10vw, 100px);
   }
-  footer {
-    text-align: center;
-    padding: 28px;
-    font: 12px Arial, sans-serif;
-    opacity: .45;
+  .contact-text {
+    max-width: 520px;
+    margin: 0 auto 35px;
+    font-size: 17px;
+    opacity: 0.9;
   }
 
-  @media (max-width: 780px) {
-    .about, .works { grid-template-columns: 1fr; }
-    .gallery-grid { grid-template-columns: 1fr; }
-    .portrait { min-height: 300px; }
-    .poetic-banner { height: 260px; }
-    section { padding: 55px 0; }
-    .hero { padding: 36px 24px; }
-    .poem { padding: 28px 22px; }
+  footer {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    font: 12px Arial, sans-serif;
+    opacity: .45;
+    background: rgba(13,6,24,0.5);
+    backdrop-filter: blur(5px);
   }
+
+  /* --- MEDIA QUERIES PARA MÓVILES (Refinamientos) --- */
+  @media (max-width: 768px) {
+    header { padding-top: 15vw; }
+    .hero { padding: 8vw 6vw; }
+    section { width: 90%; }
+    .about, .gallery-grid, .works { flex-direction: column; }
+    .portrait, .gallery-card { flex: 1 1 auto; width: 100%; min-height: 350px; }
+    .moss-box::before, .moss-box::after { width: 60px; height: 60px; }
+  }
+
+  /* --- ESTILOS PARA LA VISTA AMPLIADA (JavaScript) --- */
+  .image-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 6, 24, 0.9);
+    backdrop-filter: blur(15px) contrast(1.1); /* Efecto niebla de fondo */
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    cursor: pointer;
+  }
+  
+  .image-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .expanded-image-container {
+    position: relative;
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(180, 100, 255, 0.5);
+    border: 2px solid rgba(200, 140, 255, 0.3);
+    transform: scale(0.8) translateY(20px);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    /* Aplicar Niebla y Distorsión Acuática a la imagen ampliada */
+    filter: url('#water-ripple') blur(1px); /* Distorsión + ligero blur para niebla */
+  }
+  
+  .image-overlay.active .expanded-image-container {
+    transform: scale(1) translateY(0);
+  }
+  
+  .expanded-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Texto de cierre opcional */
+  .close-tip {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--accent);
+    font-size: 14px;
+    opacity: 0.7;
+    pointer-events: none;
+    font-family: Arial, sans-serif;
+  }
+
 </style>
 </head>
 <body>
 
+<!-- DEFINICIÓN DE FILTROS SVG (Para niebla y distorsión acuática) -->
 <svg style="display: none;">
   <defs>
+    <!-- Filtro de Distorsión Acuática -->
     <filter id="water-ripple">
-      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.032" numOctaves="2" result="noise" />
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
     </filter>
   </defs>
 </svg>
 
+<!-- CONTENEDORES DE EFECTOS (Fijos) -->
 <div class="clouds-container" aria-hidden="true">
   <div class="cloud cloud1"></div>
   <div class="cloud cloud2"></div>
@@ -430,8 +555,17 @@
   <i class="bubble" style="--size:120px;--left:86%;--time:26s;--delay:9s"></i>
 </div>
 
+<!-- CAPA DE VISTA AMPLIADA (JavaScript crea el contenido aquí) -->
+<div class="image-overlay" id="imageOverlay" aria-hidden="true">
+  <div class="expanded-image-container">
+    <img src="" alt="Vista ampliada" id="expandedImage" class="expanded-image">
+    <div class="close-tip">Haz clic para cerrar</div>
+  </div>
+</div>
+
+<!-- CONTENIDO DE LA PÁGINA -->
 <header>
-  <div class="hero moss-box water-distort">
+  <div class="hero water-distort">
     <div class="eyebrow">forastera poética · acámbaro 2000</div>
     <h1>Damara<br>Lvn</h1>
     <p>
@@ -444,12 +578,12 @@
 </header>
 
 <main>
-  <section class="about">
-    <!-- IMAGEN 1: v.jpg -->
-    <div class="portrait moss-box">
-      <img src="v.jpg" alt="Retrato de Damara Lvn">
+  <!-- SECCIÓN SOBRE MÍ CON FOTO INTEGRADA -->
+  <section class="about" id="sobre-mi">
+    <div class="portrait moss-box clickable-image">
+      <img src="v.jpg" alt="Retrato de Damara Lvn, forastera poética">
     </div>
-    <div>
+    <div class="text-container">
       <h2 class="section-title">Sobre <span>mí</span></h2>
       <p class="text">
         Escribo sobre los misterios de la impermanencia de lo cotidiano.
@@ -463,18 +597,18 @@
     </div>
   </section>
 
-  <!-- NUEVA SECCIÓN DE GALERÍA DE IMÁGENES: vv.jpg, vvv.jpg, vvvv.jpg -->
-  <section>
+  <!-- SECCIÓN DE GALERÍA DE IMÁGENES -->
+  <section id="visiones">
     <h2 class="section-title">Visiones <span>& Sombras</span></h2>
     <div class="gallery-grid">
-      <div class="gallery-card moss-box">
+      <div class="gallery-card moss-box clickable-image">
         <img src="vv.jpg" alt="Atmósfera poética Damara Lvn">
       </div>
-      <div class="gallery-card water-distort">
-        <img src="vvv.jpg" alt="Detalle artístico Damara Lvn">
+      <div class="gallery-card clickable-image">
+        <img src="vvv.jpg" alt="Detalle místico y orgánico Damara Lvn">
       </div>
-      <div class="gallery-card moss-box">
-        <img src="vvvv.jpg" alt="Misterios e impermanencia Damara Lvn">
+      <div class="gallery-card moss-box clickable-image">
+        <img src="vvvv.jpg" alt="Misterios de la impermanencia Damara Lvn">
       </div>
     </div>
   </section>
@@ -482,8 +616,7 @@
   <section id="obra">
     <h2 class="section-title">La <span>obra</span></h2>
     <div class="works">
-      <!-- Tarjeta que lleva a la página original de Pink Pearl -->
-      <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener" class="card moss-box">
+      <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener" class="card">
         <small>01 · POESÍA</small>
         <h3>Pink Pearl</h3>
         <p>
@@ -492,8 +625,7 @@
         </p>
       </a>
 
-      <!-- Tarjeta que lleva a la página original de Espiral sirena -->
-      <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener" class="card water-distort moss-box">
+      <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener" class="card">
         <small>02 · POESÍA</small>
         <h3>Espiral sirena</h3>
         <p>
@@ -506,7 +638,8 @@
 
   <!-- POEMAS COMPLETOS -->
   <section class="poem-section">
-    <article class="poem moss-box">
+    <article class="poem">
+      <div class="poem-bg"></div>
       <h3>
         <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener">
           Pink Pearl
@@ -552,7 +685,7 @@ las ostras que se incrustan en mis senos
 me reclaman me succionan
 redondean mis parpados
 se abren y cierran al compás
-de la sal
+of the salt
 una fuerza externa me adormece
 soy el snack de Moby Dick
 hago combustión
@@ -563,7 +696,8 @@ y espero no atorarme
 en las branquias luciferas del agua.</pre>
     </article>
 
-    <article class="poem water-distort moss-box">
+    <article class="poem">
+      <div class="poem-bg"></div>
       <h3>
         <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener">
           Espiral sirena
@@ -611,7 +745,7 @@ giré
 giré &
 érig
 
-palpando el mismo sitio
+palpando el same site
 tenía sed de presencia
 ansias de trepar arcoíris
 deslizar las nubes con mi Pegaso amarillo
@@ -646,19 +780,19 @@ entonces no puedes partir.</pre>
   </section>
 
   <!-- IMAGEN 5: vvvvv.jpg COMO MURAL DE CIERRE -->
-  <div class="poetic-banner moss-box">
-    <img src="vvvvv.jpg" alt="Mural poético Damara Lvn">
+  <div class="poetic-banner moss-box clickable-image">
+    <img src="vvvvv.jpg" alt="Mural poético Damara Lvn, hada-murciélago">
   </div>
 
   <section class="quote">
-    <blockquote class="water-distort">
+    <blockquote>
       “Prefiero ser hada-murciélago que persona.”
     </blockquote>
   </section>
 
   <section class="contact">
     <h2 class="section-title">¿Nos <span>leemos?</span></h2>
-    <p class="text" style="max-width:520px;margin:0 auto 28px;">
+    <p class="contact-text">
       Más poemas en Thimble, Awita de Chale, Página Salmón y Periódico Poético.
     </p>
     <a class="button" href="https://www.thimblelitmag.com/author/dlvn/" target="_blank" rel="noopener">
@@ -670,6 +804,63 @@ entonces no puedes partir.</pre>
 <footer>
   © 2026 · Damara Lvn · Forastera poética
 </footer>
+
+<!-- JAVASCRIPT PARA EL EFECTO DE AMPLIACIÓN (Niebla + Distorsión Acuática + Agrandado) -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const overlay = document.getElementById('imageOverlay');
+    const expandedImg = document.getElementById('expandedImage');
+    const body = document.body;
+    
+    // 1. Seleccionar todas las imágenes contenedoras que queremos que sean clickeables
+    const clickableContainers = document.querySelectorAll('.clickable-image');
+    
+    clickableContainers.forEach(container => {
+      container.addEventListener('click', () => {
+        // Encontrar la imagen real dentro del contenedor
+        const img = container.querySelector('img');
+        if (!img) return;
+        
+        // 2. Preparar el overlay
+        const src = img.getAttribute('src');
+        const alt = img.getAttribute('alt');
+        
+        expandedImg.setAttribute('src', src);
+        expandedImg.setAttribute('alt', alt);
+        
+        // 3. Activar overlay (esto desencadena la transición CSS: agrandado + niebla de fondo)
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+        
+        // Bloquear el scroll de la página de fondo
+        body.style.overflow = 'hidden';
+      });
+    });
+    
+    // 4. Cerrar overlay al hacer clic en cualquier parte de él
+    overlay.addEventListener('click', closeOverlay);
+    
+    // 5. Cerrar overlay con la tecla Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) {
+        closeOverlay();
+      }
+    });
+    
+    function closeOverlay() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      
+      // Esperar a que termine la animación antes de limpiar y desbloquear scroll
+      setTimeout(() => {
+        if (!overlay.classList.contains('active')) {
+          body.style.overflow = '';
+          expandedImg.setAttribute('src', ''); // Limpiar src para mejor performance
+        }
+      }, 500); // Coincide con la duración de la transición CSS
+    }
+  });
+</script>
 
 </body>
 </html>
