@@ -195,24 +195,94 @@
     gap: 48px;
     align-items: center;
   }
+  
+  /* --- ESTILOS DE IMÁGENES REINTEGRADAS --- */
   .portrait {
-    min-height: 360px;
+    min-height: 380px;
     border-radius: 28px;
-    background:
-      linear-gradient(145deg, rgba(200,140,255,.2), rgba(80,30,140,.15)),
-      rgba(255,255,255,.04);
-    border: 1px solid rgba(200,140,255,.2);
-    display: grid;
-    place-items: center;
-    font-size: 90px;
-    box-shadow: 0 22px 50px rgba(0,0,0,.45);
+    overflow: hidden;
+    border: 1px solid rgba(200,140,255,.3);
+    box-shadow: 0 22px 50px rgba(0,0,0,.55);
+    position: relative;
   }
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.05) brightness(0.95);
+    transition: transform 0.6s ease;
+  }
+  .portrait:hover img {
+    transform: scale(1.04);
+  }
+
   .text {
     font-size: 18px;
     line-height: 1.85;
     opacity: .9;
   }
   .text + .text { margin-top: 18px; }
+
+  /* --- GALERÍA MÍSTICA (vv.jpg, vvv.jpg, vvvv.jpg) --- */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+  }
+  .gallery-card {
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--glass);
+    border: 1px solid rgba(200,140,255,.2);
+    backdrop-filter: blur(10px);
+    transition: transform 0.4s ease, border-color 0.4s ease;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    height: 320px;
+  }
+  .gallery-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+  }
+  .gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.88;
+    transition: opacity 0.4s ease, transform 0.5s ease;
+  }
+  .gallery-card:hover img {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  /* --- BANNER POÉTICO (vvvvv.jpg) --- */
+  .poetic-banner {
+    width: 100%;
+    height: 420px;
+    border-radius: 32px;
+    overflow: hidden;
+    margin: 60px 0 20px;
+    border: 1px solid rgba(200,140,255,.25);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .poetic-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.85) contrast(1.1);
+  }
+  .poetic-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(13,6,24,0.2) 0%, rgba(13,6,24,0.75) 100%);
+    pointer-events: none;
+  }
 
   .works {
     display: grid;
@@ -323,7 +393,9 @@
 
   @media (max-width: 780px) {
     .about, .works { grid-template-columns: 1fr; }
-    .portrait { min-height: 240px; font-size: 70px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .portrait { min-height: 300px; }
+    .poetic-banner { height: 260px; }
     section { padding: 55px 0; }
     .hero { padding: 36px 24px; }
     .poem { padding: 28px 22px; }
@@ -373,7 +445,10 @@
 
 <main>
   <section class="about">
-    <div class="portrait moss-box">✧</div>
+    <!-- IMAGEN 1: v.jpg -->
+    <div class="portrait moss-box">
+      <img src="v.jpg" alt="Retrato de Damara Lvn">
+    </div>
     <div>
       <h2 class="section-title">Sobre <span>mí</span></h2>
       <p class="text">
@@ -385,6 +460,22 @@
         Prefiero la niebla al mediodía, el musgo bajo los árboles
         y las historias que se disuelven como sal en el agua.
       </p>
+    </div>
+  </section>
+
+  <!-- NUEVA SECCIÓN DE GALERÍA DE IMÁGENES: vv.jpg, vvv.jpg, vvvv.jpg -->
+  <section>
+    <h2 class="section-title">Visiones <span>& Sombras</span></h2>
+    <div class="gallery-grid">
+      <div class="gallery-card moss-box">
+        <img src="vv.jpg" alt="Atmósfera poética Damara Lvn">
+      </div>
+      <div class="gallery-card water-distort">
+        <img src="vvv.jpg" alt="Detalle artístico Damara Lvn">
+      </div>
+      <div class="gallery-card moss-box">
+        <img src="vvvv.jpg" alt="Misterios e impermanencia Damara Lvn">
+      </div>
     </div>
   </section>
 
@@ -413,7 +504,7 @@
     </div>
   </section>
 
-  <!-- POEMAS COMPLETOS (también enlazados) -->
+  <!-- POEMAS COMPLETOS -->
   <section class="poem-section">
     <article class="poem moss-box">
       <h3>
@@ -553,6 +644,11 @@ pero ¿Tienes deudas terrenales?
 entonces no puedes partir.</pre>
     </article>
   </section>
+
+  <!-- IMAGEN 5: vvvvv.jpg COMO MURAL DE CIERRE -->
+  <div class="poetic-banner moss-box">
+    <img src="vvvvv.jpg" alt="Mural poético Damara Lvn">
+  </div>
 
   <section class="quote">
     <blockquote class="water-distort">
