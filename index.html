@@ -19,8 +19,6 @@
     --transition-fast: 0.3s ease;
     --transition-slow: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
     --gold: #ffd700;
-    --gold-light: #fff8dc;
-    --gold-dark: #b8860b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -37,6 +35,78 @@
     overflow-x: hidden;
     line-height: 1.6;
     padding-bottom: 50px;
+    position: relative;
+  }
+
+  /* ===== FONDOS DE LAS IMÁGENES AL 70% ===== */
+  .bg-layer {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.70;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: url('#water-ripple') brightness(0.85) contrast(1.05);
+    transition: opacity 0.8s ease;
+  }
+
+  /* v.jpg - zona central grande */
+  .bg-v {
+    top: 8%;
+    left: 5%;
+    width: 55%;
+    height: 70vh;
+    background-image: url('v.jpg');
+    border-radius: 40px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  /* vv.jpg - izquierda media */
+  .bg-vv {
+    top: 35%;
+    left: -5%;
+    width: 42%;
+    height: 55vh;
+    background-image: url('vv.jpg');
+    border-radius: 0 60px 60px 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
+  }
+
+  /* vvv.jpg - LADO DERECHO DE TODA LA PÁGINA */
+  .bg-vvv {
+    top: 0;
+    right: 0;
+    width: 38%;
+    height: 100vh;
+    background-image: url('vvv.jpg');
+    -webkit-mask-image: linear-gradient(to left, black 30%, transparent 100%);
+    mask-image: linear-gradient(to left, black 30%, transparent 100%);
+  }
+
+  /* vvvv.jpg - zona inferior media */
+  .bg-vvvv {
+    bottom: 15%;
+    left: 20%;
+    width: 50%;
+    height: 45vh;
+    background-image: url('vvvv.jpg');
+    border-radius: 50px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 35%, transparent 100%);
+  }
+
+  /* vvvvv.jpg - fondo inferior amplio */
+  .bg-vvvvv {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40vh;
+    background-image: url('vvvvv.jpg');
+    -webkit-mask-image: linear-gradient(to top, black 20%, transparent 100%);
+    mask-image: linear-gradient(to top, black 20%, transparent 100%);
   }
 
   .water-distort { filter: url('#water-ripple'); }
@@ -87,7 +157,7 @@
     animation-delay: var(--delay);
   }
 
-  /* --- HEXÁGONOS DORADOS BRILLOSOS (efecto Harris + ácido) --- */
+  /* --- HEXÁGONOS DORADOS BRILLOSOS --- */
   .hexagon {
     position: absolute;
     bottom: -150px;
@@ -95,35 +165,17 @@
     height: calc(var(--size) * 1.1547);
     left: var(--left);
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    background: 
-      linear-gradient(135deg, 
-        #fff8dc 0%, 
-        #ffd700 25%, 
-        #daa520 50%, 
-        #b8860b 75%, 
-        #ffec8b 100%);
-    box-shadow: 
-      0 0 12px rgba(255, 215, 0, 0.6),
-      0 0 24px rgba(255, 215, 0, 0.3),
-      inset 0 0 15px rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #fff8dc 0%, #ffd700 25%, #daa520 50%, #b8860b 75%, #ffec8b 100%);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.6), 0 0 24px rgba(255, 215, 0, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.4);
     animation: floatHex var(--time) linear infinite, shine 3s ease-in-out infinite;
     animation-delay: var(--delay), calc(var(--delay) * 0.7);
     opacity: 0.85;
   }
-
-  /* Brillo móvil tipo Harris */
   .hexagon::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      105deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.7) 45%,
-      rgba(255, 255, 255, 0.9) 50%,
-      rgba(255, 255, 255, 0.7) 55%,
-      transparent 70%
-    );
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.7) 55%, transparent 70%);
     mix-blend-mode: overlay;
     animation: harrisShine 2.8s ease-in-out infinite;
   }
@@ -134,25 +186,22 @@
     50% { transform: translateY(-50vh) translateX(25px); }
     100% { transform: translateY(-120vh) translateX(-40px); opacity: 0; }
   }
-
   @keyframes floatHex {
     from { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
     10% { opacity: 0.85; }
     50% { transform: translateY(-55vh) translateX(-20px) rotate(120deg); }
     100% { transform: translateY(-130vh) translateX(30px) rotate(240deg); opacity: 0; }
   }
-
   @keyframes shine {
     0%, 100% { filter: brightness(1) hue-rotate(0deg); }
     50% { filter: brightness(1.25) hue-rotate(8deg); }
   }
-
   @keyframes harrisShine {
     0% { transform: translateX(-120%) skewX(-15deg); }
     100% { transform: translateX(120%) skewX(-15deg); }
   }
 
-  /* --- ESPIRAL DE HEXÁGONOS (al hacer clic) --- */
+  /* --- ESPIRAL --- */
   .spiral-container {
     position: fixed;
     inset: 0;
@@ -160,24 +209,14 @@
     z-index: 999;
     display: none;
   }
-  .spiral-container.active {
-    display: block;
-  }
+  .spiral-container.active { display: block; }
   .spiral-hex {
     position: absolute;
     width: 28px;
     height: calc(28px * 1.1547);
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    background: 
-      linear-gradient(135deg, 
-        #fff8dc 0%, 
-        #ffd700 30%, 
-        #daa520 60%, 
-        #b8860b 100%);
-    box-shadow: 
-      0 0 10px rgba(255, 215, 0, 0.8),
-      0 0 20px rgba(255, 215, 0, 0.4),
-      inset 0 0 12px rgba(255, 255, 255, 0.5);
+    background: linear-gradient(135deg, #fff8dc 0%, #ffd700 30%, #daa520 60%, #b8860b 100%);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.4), inset 0 0 12px rgba(255, 255, 255, 0.5);
     opacity: 0;
     animation: spiralOut 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   }
@@ -185,28 +224,13 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      105deg,
-      transparent 25%,
-      rgba(255, 255, 255, 0.85) 48%,
-      rgba(255, 255, 255, 0.95) 52%,
-      transparent 75%
-    );
+    background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.85) 48%, rgba(255,255,255,0.95) 52%, transparent 75%);
     mix-blend-mode: overlay;
   }
-
   @keyframes spiralOut {
-    0% {
-      opacity: 0;
-      transform: translate(0, 0) scale(0.3) rotate(0deg);
-    }
-    20% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
-    }
+    0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot)); }
   }
 
   header, main, footer { position: relative; z-index: 1; }
@@ -296,7 +320,7 @@
     align-items: center;
   }
  
-  /* Fotografías que fluyen y se disuelven */
+  /* Retrato y galería siguen siendo clicables pero más integrados */
   .portrait {
     flex: 1 1 300px;
     min-height: 400px;
@@ -307,8 +331,8 @@
     transition: var(--transition-slow);
     -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 55%, transparent 100%);
     mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 55%, transparent 100%);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
   }
- 
   .portrait img {
     width: 100%;
     height: 100%;
@@ -317,7 +341,6 @@
     filter: contrast(1.05) brightness(0.92) url('#water-ripple');
     transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.8s ease;
   }
- 
   .portrait:hover img {
     transform: scale(1.06);
     filter: contrast(1.08) brightness(1) url('#water-ripple');
@@ -333,16 +356,15 @@
     transition: var(--transition-slow);
     -webkit-mask-image: radial-gradient(ellipse 95% 95% at 50% 50%, black 50%, transparent 100%);
     mask-image: radial-gradient(ellipse 95% 95% at 50% 50%, black 50%, transparent 100%);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.45);
   }
-  .gallery-card:hover {
-    transform: translateY(-10px) scale(1.02);
-  }
+  .gallery-card:hover { transform: translateY(-10px) scale(1.02); }
   .gallery-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    opacity: 0.88;
+    opacity: 0.9;
     filter: brightness(0.9) contrast(1.05) url('#water-ripple');
     transition: opacity 0.8s ease, transform 1.1s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.8s ease;
   }
@@ -373,7 +395,6 @@
     transition: transform 1.4s cubic-bezier(0.25, 0.8, 0.25, 1);
   }
   .poetic-banner:hover img { transform: scale(1.04); }
- 
   .poetic-banner::after {
     content: '';
     position: absolute;
@@ -395,23 +416,19 @@
   }
   .moss-box::before {
     top: -12px; left: -12px;
-    background:
-      radial-gradient(circle at 30% 30%, var(--moss-light) 0%, transparent 55%),
-      radial-gradient(circle at 70% 55%, var(--moss-primary) 0%, transparent 60%);
+    background: radial-gradient(circle at 30% 30%, var(--moss-light) 0%, transparent 55%),
+                radial-gradient(circle at 70% 55%, var(--moss-primary) 0%, transparent 60%);
     border-radius: 45% 55% 65% 35% / 55% 35% 65% 45%;
   }
   .moss-box::after {
     bottom: -14px; right: -14px;
-    background:
-      radial-gradient(circle at 60% 60%, var(--moss-primary) 0%, transparent 55%),
-      radial-gradient(circle at 25% 40%, var(--moss-dark) 0%, transparent 60%);
+    background: radial-gradient(circle at 60% 60%, var(--moss-primary) 0%, transparent 55%),
+                radial-gradient(circle at 25% 40%, var(--moss-dark) 0%, transparent 60%);
     border-radius: 55% 45% 35% 65% / 45% 55% 45% 55%;
   }
   .moss-box:hover::before, .moss-box:hover::after { opacity: 0; }
 
-  .text-container {
-    flex: 2 1 400px;
-  }
+  .text-container { flex: 2 1 400px; }
   .text {
     font-size: clamp(16px, 2vw, 18px);
     line-height: 1.85;
@@ -469,9 +486,7 @@
     margin-top: auto;
   }
 
-  .poem-section {
-    padding-top: 40px;
-  }
+  .poem-section { padding-top: 40px; }
   .poem {
     margin-bottom: 70px;
     padding: clamp(25px, 5vw, 45px);
@@ -482,7 +497,6 @@
     position: relative;
     overflow: hidden;
   }
- 
   .poem h3 a {
     font-size: clamp(24px, 4vw, 32px);
     font-weight: normal;
@@ -536,7 +550,6 @@
     line-height: 1.35;
     font-style: italic;
     font-weight: normal;
-    position: relative;
   }
 
   .contact {
@@ -569,6 +582,8 @@
     .about, .gallery-grid, .works { flex-direction: column; }
     .portrait, .gallery-card { flex: 1 1 auto; width: 100%; min-height: 350px; }
     .moss-box::before, .moss-box::after { width: 55px; height: 55px; }
+    .bg-v, .bg-vv, .bg-vvv, .bg-vvvv { opacity: 0.45; }
+    .bg-vvv { width: 50%; }
   }
 
   .image-overlay {
@@ -585,12 +600,10 @@
     transition: opacity 0.5s ease, visibility 0.5s ease;
     cursor: pointer;
   }
- 
   .image-overlay.active {
     opacity: 1;
     visibility: visible;
   }
- 
   .expanded-image-container {
     position: relative;
     max-width: 90%;
@@ -603,11 +616,9 @@
     transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
     filter: url('#water-ripple') blur(1px);
   }
- 
   .image-overlay.active .expanded-image-container {
     transform: scale(1) translateY(0);
   }
- 
   .expanded-image {
     width: 100%;
     height: 100%;
@@ -628,6 +639,14 @@
 </style>
 </head>
 <body>
+
+<!-- CAPAS DE FONDO DE LAS IMÁGENES (70% opacidad) -->
+<div class="bg-layer bg-v"></div>
+<div class="bg-layer bg-vv"></div>
+<div class="bg-layer bg-vvv"></div>
+<div class="bg-layer bg-vvvv"></div>
+<div class="bg-layer bg-vvvvv"></div>
+
 <!-- SVG FILTROS -->
 <svg style="display: none;">
   <defs>
@@ -656,7 +675,6 @@
   <i class="bubble" style="--size:50px;--left:73%;--time:16s;--delay:3.5s"></i>
   <i class="bubble" style="--size:120px;--left:86%;--time:26s;--delay:9s"></i>
 
-  <!-- Hexágonos dorados brillosos -->
   <div class="hexagon" style="--size:48px;--left:12%;--time:22s;--delay:1s"></div>
   <div class="hexagon" style="--size:32px;--left:35%;--time:18s;--delay:4s"></div>
   <div class="hexagon" style="--size:60px;--left:55%;--time:25s;--delay:2s"></div>
@@ -665,10 +683,10 @@
   <div class="hexagon" style="--size:36px;--left:22%;--time:24s;--delay:8s"></div>
 </div>
 
-<!-- CONTENEDOR DE LA ESPIRAL DE HEXÁGONOS -->
+<!-- ESPIRAL -->
 <div class="spiral-container" id="spiralContainer"></div>
 
-<!-- OVERLAY DE IMAGEN -->
+<!-- OVERLAY IMAGEN -->
 <div class="image-overlay" id="imageOverlay" aria-hidden="true">
   <div class="expanded-image-container">
     <img src="" alt="Vista ampliada" id="expandedImage" class="expanded-image">
@@ -730,18 +748,12 @@
       <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener" class="card">
         <small>01 · POESÍA</small>
         <h3>Pink Pearl</h3>
-        <p>
-          No hay cristales ni materia interna que escape al oleaje
-          ennegrecido de vida derritiéndose…
-        </p>
+        <p>No hay cristales ni materia interna que escape al oleaje ennegrecido de vida derritiéndose…</p>
       </a>
       <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener" class="card">
         <small>02 · POESÍA</small>
         <h3>Espiral sirena</h3>
-        <p>
-          Hay una sirena muerta en mi estómago.
-          Me la tragué sabiendo que sus escamas se anudarían a mis tripas…
-        </p>
+        <p>Hay una sirena muerta en mi estómago. Me la tragué sabiendo que sus escamas se anudarían a mis tripas…</p>
       </a>
     </div>
   </section>
@@ -749,17 +761,8 @@
   <section class="poem-section">
     <article class="poem">
       <div class="poem-bg"></div>
-      <h3>
-        <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener">
-          Pink Pearl
-        </a>
-      </h3>
-      <div class="source">
-        Publicado en
-        <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener">
-          Thimble Literary Magazine · 2025
-        </a>
-      </div>
+      <h3><a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener">Pink Pearl</a></h3>
+      <div class="source">Publicado en <a href="https://www.thimblelitmag.com/2025/05/29/pink-pearl/" target="_blank" rel="noopener">Thimble Literary Magazine · 2025</a></div>
       <pre>No hay cristales
 ni materia interna
 que escape al
@@ -802,17 +805,8 @@ en las branquias luciferas del agua.</pre>
 
     <article class="poem">
       <div class="poem-bg"></div>
-      <h3>
-        <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener">
-          Espiral sirena
-        </a>
-      </h3>
-      <div class="source">
-        Publicado en
-        <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener">
-          Thimble Literary Magazine · 2025
-        </a>
-      </div>
+      <h3><a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener">Espiral sirena</a></h3>
+      <div class="source">Publicado en <a href="https://www.thimblelitmag.com/2025/05/29/espiral-sirena/" target="_blank" rel="noopener">Thimble Literary Magazine · 2025</a></div>
       <pre>Hay una sirena muerta en mi estómago
 me la tragué sabiendo que sus escamas
 se anudarían a mis tripas
@@ -868,25 +862,17 @@ entonces no puedes partir.</pre>
   </div>
 
   <section class="quote">
-    <blockquote>
-      “Prefiero ser hada-murciélago que persona.”
-    </blockquote>
+    <blockquote>“Prefiero ser hada-murciélago que persona.”</blockquote>
   </section>
 
   <section class="contact">
     <h2 class="section-title">¿Nos <span>leemos?</span></h2>
-    <p class="contact-text">
-      Más poemas en Thimble, Awita de Chale, Página Salmón y Periódico Poético.
-    </p>
-    <a class="button" href="https://www.thimblelitmag.com/author/dlvn/" target="_blank" rel="noopener">
-      Ver en Thimble →
-    </a>
+    <p class="contact-text">Más poemas en Thimble, Awita de Chale, Página Salmón y Periódico Poético.</p>
+    <a class="button" href="https://www.thimblelitmag.com/author/dlvn/" target="_blank" rel="noopener">Ver en Thimble →</a>
   </section>
 </main>
 
-<footer>
-  © 2026 · Damara Lvn · Forastera poética
-</footer>
+<footer>© 2026 · Damara Lvn · Forastera poética</footer>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
@@ -896,20 +882,12 @@ entonces no puedes partir.</pre>
     const spiralContainer = document.getElementById('spiralContainer');
    
     // Lightbox
-    const clickableContainers = document.querySelectorAll('.clickable-image');
-   
-    clickableContainers.forEach(container => {
-      container.addEventListener('click', (e) => {
-        // Solo abre lightbox si no se está disparando solo la espiral
+    document.querySelectorAll('.clickable-image').forEach(container => {
+      container.addEventListener('click', () => {
         const img = container.querySelector('img');
         if (!img) return;
-       
-        const src = img.getAttribute('src');
-        const alt = img.getAttribute('alt');
-       
-        expandedImg.setAttribute('src', src);
-        expandedImg.setAttribute('alt', alt);
-       
+        expandedImg.src = img.src;
+        expandedImg.alt = img.alt;
         overlay.classList.add('active');
         overlay.setAttribute('aria-hidden', 'false');
         body.style.overflow = 'hidden';
@@ -917,64 +895,43 @@ entonces no puedes partir.</pre>
     });
    
     overlay.addEventListener('click', closeOverlay);
-   
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && overlay.classList.contains('active')) {
-        closeOverlay();
-      }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeOverlay();
     });
    
     function closeOverlay() {
       overlay.classList.remove('active');
       overlay.setAttribute('aria-hidden', 'true');
-     
       setTimeout(() => {
         if (!overlay.classList.contains('active')) {
           body.style.overflow = '';
-          expandedImg.setAttribute('src', '');
+          expandedImg.src = '';
         }
       }, 500);
     }
 
-    // ===== ESPIRAL DE HEXÁGONOS DORADOS =====
-    const spiralTriggers = document.querySelectorAll('.spiral-trigger');
-   
-    spiralTriggers.forEach(el => {
-      el.addEventListener('click', (e) => {
-        // Evita que se abra el lightbox al mismo tiempo (opcional)
-        // e.stopPropagation(); // descomenta si quieres solo la espiral
-       
-        createSpiral(e.clientX, e.clientY);
-      });
+    // Espiral dorada
+    document.querySelectorAll('.spiral-trigger').forEach(el => {
+      el.addEventListener('click', e => createSpiral(e.clientX, e.clientY));
     });
 
     function createSpiral(x, y) {
       spiralContainer.innerHTML = '';
       spiralContainer.classList.add('active');
-     
-      const count = 18; // cantidad de hexágonos en la espiral
-     
+      const count = 18;
       for (let i = 0; i < count; i++) {
         const hex = document.createElement('div');
         hex.className = 'spiral-hex';
-       
-        const angle = (i / count) * Math.PI * 4; // 2 vueltas
+        const angle = (i / count) * Math.PI * 4;
         const radius = 40 + i * 18;
-        const tx = Math.cos(angle) * radius;
-        const ty = Math.sin(angle) * radius;
-        const rot = i * 40 + 'deg';
-       
         hex.style.left = x + 'px';
         hex.style.top = y + 'px';
-        hex.style.setProperty('--tx', tx + 'px');
-        hex.style.setProperty('--ty', ty + 'px');
-        hex.style.setProperty('--rot', rot);
+        hex.style.setProperty('--tx', Math.cos(angle) * radius + 'px');
+        hex.style.setProperty('--ty', Math.sin(angle) * radius + 'px');
+        hex.style.setProperty('--rot', (i * 40) + 'deg');
         hex.style.animationDelay = (i * 0.04) + 's';
-       
         spiralContainer.appendChild(hex);
       }
-     
-      // Desaparece después de 2 segundos
       setTimeout(() => {
         spiralContainer.classList.remove('active');
         spiralContainer.innerHTML = '';
